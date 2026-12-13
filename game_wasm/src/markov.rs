@@ -21,9 +21,23 @@ pub fn advance<const N: usize>(
 
 /// Find a stationary distribution of a two-state chain by power iteration.
 /// A chain with two absorbing states keeps the uniform starting distribution.
+
+/// Find a stationary distribution of a two-state chain.
+/// A chain with two absorbing states keeps the uniform starting distribution.
 pub fn stationary(transition: Transition) -> Distribution {
-    let _ = transition;
-    todo!("Implement power iteration for the stationary distribution")
+    let p01 = transition[0][1];
+    let p10 = transition[1][0];
+
+    let total = p01 + p10;
+
+    if total == 0.0 {
+        return [0.5, 0.5];
+    }
+
+    [
+        p01 / total,
+        p10 / total,
+    ]
 }
 
 /// Sample a state and return the updated RNG seed along with the state index.
